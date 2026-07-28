@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+
+<body>
+
+
+<div class="sidebar">
+
+<h2>📚 Library</h2>
+
+<a href="/dashboard">Dashboard</a>
+<a href="/add_book">Add Book</a>
+<a href="/books">Book List</a>
+<a href="/logout">Logout</a>
+
+</div>
+
+
+
+<div class="main">
+
+
+<div class="topbar">
+
+<h2>📖 Book List</h2>
+
+</div>
+
+
+
+<table>
+
+
+<tr>
+
+<th>ID</th>
+<th>Book ID</th>
+<th>Name</th>
+<th>Author</th>
+<th>Category</th>
+<th>Copies</th>
+<th>Action</th>
+
+</tr>
+
+
+
+{% for b in books %}
+
+
+<tr>
+
+
+<td>{{ b.id }}</td>
+
+<td>{{ b.bookid }}</td>
+
+<td>{{ b.bookname }}</td>
+
+<td>{{ b.author }}</td>
+
+<td>{{ b.category }}</td>
+
+<td>{{ b.copies }}</td>
+
+
+
+<td>
+
+
+<a href="/edit_book/{{b.id}}">
+<button>Edit</button>
+</a>
+
+
+
+<a class="delete" href="/delete_book/{{b.id}}">
+<button>Delete</button>
+</a>
+
+
+
+</td>
+
+
+</tr>
+
+
+{% endfor %}
+
+
+
+</table>
+
+
+</div>
+
+
+</body>
+
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/script.js"></script>
+
+<style>
+.login{
+width:350px;
+margin:100px auto;
+background:white;
+padding:30px;
+border-radius:15px;
+text-align:center;
+box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+input{
+width:100%;
+padding:10px;
+margin:10px 0;
+}
+
+button{
+width:100%;
+padding:10px;
+background:#6c5ce7;
+color:white;
+border:none;
+border-radius:10px;
+}
+</style>
+
+</head>
+
+<body style="background:linear-gradient(135deg,#6c5ce7,#fd79a8);">
+
+<div class="login">
+
+<h2>📚 Login</h2>
+
+<form method="POST" action="/login">
+
+<input name="username" placeholder="Username">
+<input name="password" type="password" placeholder="Password">
+
+<button>Login</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

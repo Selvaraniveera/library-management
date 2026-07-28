@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Issued Books</title>
+
+<link rel="stylesheet" href="/static/style.css">
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+}
+
+
+/* Sidebar */
+
+.sidebar{
+
+    position:fixed;
+    width:240px;
+    height:100vh;
+    background:linear-gradient(180deg,#141e30,#243b55);
+    color:white;
+    padding-top:30px;
+    box-shadow:5px 0 20px rgba(0,0,0,0.3);
+
+}
+
+
+.sidebar h2{
+
+    text-align:center;
+    margin-bottom:40px;
+    font-size:28px;
+
+}
+
+
+.sidebar a{
+
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:15px 25px;
+    margin:10px;
+    border-radius:15px;
+    transition:.3s;
+
+}
+
+
+.sidebar a:hover{
+
+    background:#00c6ff;
+    transform:translateX(10px);
+
+}
+
+
+
+/* Main */
+
+.main{
+
+    margin-left:260px;
+    padding:30px;
+
+}
+
+
+
+.topbar{
+
+    background:white;
+    padding:20px;
+    border-radius:20px;
+    margin-bottom:30px;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+
+}
+
+
+.topbar h2{
+
+    color:#5b2c6f;
+}
+
+
+
+/* Table */
+
+table{
+
+    width:100%;
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    border-collapse:collapse;
+    box-shadow:0 10px 30px rgba(0,0,0,.3);
+
+}
+
+
+
+th{
+
+    background:linear-gradient(45deg,#ff512f,#dd2476);
+    color:white;
+    padding:15px;
+    font-size:16px;
+
+}
+
+
+
+td{
+
+    padding:14px;
+    text-align:center;
+    border-bottom:1px solid #ddd;
+
+}
+
+
+
+tr:hover{
+
+    background:#f3e5f5;
+    transform:scale(1.01);
+
+}
+
+
+
+/* Buttons */
+
+a.edit,
+a.delete,
+a.return{
+
+    padding:8px 15px;
+    border-radius:20px;
+    color:white;
+    text-decoration:none;
+    margin:3px;
+    display:inline-block;
+    font-size:13px;
+
+}
+
+
+
+.edit{
+
+    background:#3498db;
+
+}
+
+
+.delete{
+
+    background:#e74c3c;
+
+}
+
+
+.return{
+
+    background:#27ae60;
+
+}
+
+
+.edit:hover,
+.delete:hover,
+.return:hover{
+
+    opacity:.8;
+    transform:scale(1.1);
+
+}
+
+
+/* Status */
+
+.status-return{
+
+    background:#d4edda;
+    color:#155724;
+    padding:7px 15px;
+    border-radius:20px;
+
+}
+
+
+.status-pending{
+
+    background:#f8d7da;
+    color:#721c24;
+    padding:7px 15px;
+    border-radius:20px;
+
+}
+
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="sidebar">
+
+<h2>📚 Library</h2>
+
+
+<a href="/dashboard">🏠 Dashboard</a>
+
+<a href="/books">📖 Books</a>
+
+<a href="/issued_books">📕 Issued List</a>
+
+<a href="/logout">🚪 Logout</a>
+
+
+</div>
+
+
+
+<div class="main">
+
+
+<div class="topbar">
+
+<h2>📕 Issued Book Details</h2>
+
+</div>
+
+
+
+<table>
+
+
+<tr>
+
+<th>Book ID</th>
+<th>Student Name</th>
+<th>Book Name</th>
+<th>Issue Date</th>
+<th>Return Date</th>
+<th>Status</th>
+<th>Action</th>
+
+
+</tr>
+
+
+
+{% for i in issued %}
+
+
+<tr>
+
+
+<td>{{i.bookid}}</td>
+
+<td>{{i.student}}</td>
+
+<td>{{i.bookname}}</td>
+
+<td>{{i.issue_date}}</td>
+
+<td>{{i.return_date}}</td>
+
+
+
+<td>
+
+
+{% if i.status=="Returned" %}
+
+<span class="status-return">
+
+✅ {{i.status}}
+
+</span>
+
+
+{% else %}
+
+
+<span class="status-pending">
+
+⏳ {{i.status}}
+
+</span>
+
+
+{% endif %}
+
+
+</td>
+
+
+
+
+<td>
+
+
+<a class="edit" href="/edit_issue/{{i.id}}">
+
+✏ Edit
+
+</a>
+
+
+<a class="delete" href="/delete_issue/{{i.id}}">
+
+🗑 Delete
+
+</a>
+
+
+
+{% if i.status!="Returned" %}
+
+<a class="return" href="/return_book/{{i.id}}">
+
+↩ Return
+
+</a>
+
+
+{% endif %}
+
+
+
+</td>
+
+
+</tr>
+
+
+
+{% endfor %}
+
+
+
+</table>
+
+
+</div>
+
+
+</body>
+
+</html>

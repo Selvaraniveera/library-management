@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Issue Book</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family: Arial;
+    background: linear-gradient(to right, #36d1dc, #5b86e5);
+}
+
+/* NAVBAR */
+nav{
+    background:#222;
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    padding:15px;
+    align-items:center;
+}
+
+nav a{
+    color:white;
+    margin-left:15px;
+    text-decoration:none;
+}
+
+/* FORM BOX */
+.form-box{
+    width:350px;
+    margin:60px auto;
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.3);
+}
+
+/* INPUT */
+input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+/* LABEL */
+label{
+    font-weight:bold;
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    padding:10px;
+    background:#5b86e5;
+    color:white;
+    border:none;
+    border-radius:5px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#36d1dc;
+}
+
+h2{
+    margin:0;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<nav>
+
+<h2>📕 Issue Book</h2>
+
+<div>
+<a href="/dashboard">Dashboard</a>
+<a href="/issued_books">Issued List</a>
+</div>
+
+</nav>
+
+
+
+<div class="form-box">
+
+<form method="POST">
+
+<input name="student" placeholder="👤 Student Name" required>
+<input name="bookid" placeholder="Book ID" required>
+<input name="bookname" placeholder="📚 Book Name" required>
+
+<label>📅 Issue Date</label>
+<input type="date" name="issue_date" required>
+
+<label>📅 Return Date</label>
+<input type="date" name="return_date" required>
+
+<button>🚀 Issue Book</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

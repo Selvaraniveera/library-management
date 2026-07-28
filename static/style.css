@@ -1,0 +1,177 @@
+body{
+    margin:0;
+    font-family:Segoe UI;
+    display:flex;
+    background:#f5f6fa;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    width:230px;
+    height:100vh;
+    background:linear-gradient(180deg,#6c5ce7,#a29bfe);
+    color:white;
+    padding:20px;
+    position:fixed;
+}
+
+.sidebar h2{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:12px;
+    border-radius:10px;
+    margin:8px 0;
+}
+
+.sidebar a:hover{
+    background:rgba(255,255,255,0.2);
+}
+
+/* MAIN */
+
+.main{
+    margin-left:250px;
+    padding:30px;
+    width:100%;
+}
+
+/* TOP BAR */
+
+.topbar{
+    background:linear-gradient(90deg,#6c5ce7,#fd79a8);
+    padding:15px;
+    color:white;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+
+/* CARD */
+
+.cards{
+    display:flex;
+    gap:20px;
+}
+
+.card{
+    flex:1;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* TABLE */
+
+table{
+    width:100%;
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+th{
+    background:#6c5ce7;
+    color:white;
+    padding:12px;
+}
+
+td{
+    padding:12px;
+    text-align:center;
+}
+
+/* BUTTONS */
+
+.edit{
+    background:#00b894;
+    color:white;
+    padding:5px 10px;
+    border-radius:6px;
+}
+
+.delete{
+    background:#d63031;
+    color:white;
+    padding:5px 10px;
+    border-radius:6px;
+}
+.form-box{
+    width:400px;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    margin:auto;
+    box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+.form-box input,
+.form-box select{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:10px;
+    border:none;
+    background:#f1f2f6;
+}
+
+.form-box button{
+    width:100%;
+    padding:12px;
+    background:linear-gradient(45deg,#6c5ce7,#fd79a8);
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+}
+.cards{
+    display:flex;
+    gap:20px;
+    margin-top:20px;
+}
+
+.card{
+    flex:1;
+    padding:30px;
+    border-radius:15px;
+    color:white;
+    text-align:center;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:scale(1.05);
+}
+
+/* DIFFERENT COLORS */
+
+.c1{
+    background:linear-gradient(45deg,#0984e3,#6c5ce7);
+}
+
+.c2{
+    background:linear-gradient(45deg,#d63031,#fd79a8);
+}
+
+.c3{
+    background:linear-gradient(45deg,#00b894,#55efc4);
+}
+
+.card h1{
+    font-size:40px;
+}
+
+.card h2{
+    margin:10px 0;
+}
+
+.card h3{
+    font-size:28px;
+}
